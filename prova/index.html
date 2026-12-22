@@ -48,7 +48,6 @@ section{display:grid;place-items:center;align-content:center;
 /* ---------- portada ---------- */
 #top{position:relative}
 h1{font-size:min(17.5vw,15vh,150px);font-size:min(17.5vw,15svh,150px);max-width:100%;letter-spacing:-.035em;line-height:1.04}
-h1{transform-origin:50% 60%;will-change:transform,opacity}
 h1 .l{display:block;overflow:hidden;overflow:clip;padding:.07em 0;margin:-.07em 0}
 h1 .l>span{display:inline-block}
 /* el subratllador: la paraula és blanca sobre blanc (no es veu) fins que el vermell hi passa per sota, d'esquerra a dreta. El mateix a tot arreu. */
@@ -81,25 +80,28 @@ h2{font-size:clamp(30px,8.6vw,64px);letter-spacing:-.03em;padding:0 var(--pad)}
 .rows{display:grid;gap:calc(var(--gap)*.5);width:100%;overflow-x:clip}
 .row{display:grid;gap:.55em;justify-items:center;padding:0 var(--pad)}
 .row h3{font-size:clamp(38px,11.4vw,104px);letter-spacing:-.035em;line-height:1.04;max-width:9em;text-wrap:balance;
-  will-change:transform,opacity}
+  transition:transform 1.15s var(--out),opacity .7s linear}
 .row p{font:500 clamp(17px,4.6vw,24px)/1.3 Rb,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);max-width:19em;text-wrap:balance;
-  will-change:transform,opacity}
+  transition:transform 1.15s var(--out) .12s,opacity .7s linear .12s}
+.js .row h3{transform:translate3d(calc(var(--dir)*78vw),0,0);opacity:0}
+.js .row p{transform:translate3d(calc(var(--dir)*-56vw),0,0);opacity:0}
+.js .row.in h3,.js .row.in p{transform:none;opacity:1}
+.row .bx{--sd:.75s}
 .up{text-transform:none}
 
 /* ---------- la frase que s'il·lumina ---------- */
 #real p{font-size:clamp(38px,11.4vw,104px);line-height:1.04;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
-#real .wd{display:inline-block;transition:opacity .25s linear}
+#real .wd{display:inline-block;transition:opacity .4s linear var(--wd,0s)}
 .js #real .wd{opacity:.2}
 .js #real .wd.on{opacity:1}
 #real .trio{display:grid;justify-items:center;row-gap:.27em;margin-top:.27em}
-#real .wd.k2{--sd:.15s}
-#real .wd.k3{--sd:.3s}
 
 /* ---------- contacte ---------- */
 #parlem{gap:calc(var(--pad)*1.5);position:relative;isolation:isolate;color:var(--w)}
 #parlem .fbox{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 /* el vermell del final: un cercle que creix amb transform (abans era un clip-path i anava a estrebades al mòbil) */
-#parlem .flood{position:absolute;left:50%;bottom:0;width:100vmin;height:100vmin;margin:0 0 -50vmin -50vmin;border-radius:50%;background:var(--r);z-index:-1;transform:scale(0);will-change:transform;pointer-events:none}
+#parlem .flood{position:absolute;left:50%;bottom:0;width:100vmin;height:100vmin;margin:0 0 -50vmin -50vmin;border-radius:50%;background:var(--r);z-index:-1;transform:scale(0);transition:transform 1.3s var(--io);pointer-events:none}
+#parlem.in .flood{transform:scale(var(--fk,8))}
 html:not(.js) #parlem .flood{transform:scale(8)}
 #parlem .btn{box-shadow:0 0 0 2.5px var(--w) inset}
 #parlem .btn.f{background:var(--w);color:var(--r)}
@@ -136,7 +138,6 @@ main{transition:opacity .14s linear}
   .js [data-r]{opacity:1;transform:none}
   .js #real .wd{opacity:1}
   .row h3,.row p{transform:none!important;opacity:1!important}
-  h1{transform:none!important;opacity:1!important}
   #parlem .flood{transform:scale(8)!important}
   .mid .lang{opacity:1;transform:none;pointer-events:auto}
 }
@@ -248,7 +249,12 @@ function paint(l){
   f.innerHTML = ws.slice(0, nk - 1).map(w => wd(w, '')).join(' ') +
     '<span class="trio">' + wd(ws[nk - 1] + ' ' + ws[nk], ' k') + wd(ws[nk + 1] + ' ' + ws[nk + 2], ' k k2') + wd(ws[nk + 3] + ' ' + ws[nk + 4], ' k k3') + '</span>';
   $$('#frase .bx').forEach(e => { e.dataset.t = e.textContent; });
-  words = $$('#frase .wd'); fbx = $$('#frase .bx'); if (ready) relayout();
+  words = $$('#frase .wd');
+  words.forEach((w, i) => { w.style.setProperty('--wd', (i * .09).toFixed(2) + 's'); if (w.classList.contains('bx')) w.style.setProperty('--sd', (i * .09 + .25).toFixed(2) + 's') });
+  // si ja havien entrat (canvi d'idioma), es tornen a mostrar
+  if (frase.classList.contains('in')) words.forEach(w => w.classList.add('on'));
+  $$('.row.in .bx').forEach(b => b.classList.add('on'));
+  if (ready) relayout();
 }
 let words = [], swT, ready = false;
 function setLang(l){
@@ -261,57 +267,16 @@ function setLang(l){
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 
-/* ---------- tot el que es mou amb el scroll ----------
-   Perquè vagi fi al mòbil: les posicions es mesuren UNA vegada (i quan canvia l'amplada o l'idioma), mai dins del scroll;
-   a cada fotograma només es llegeix scrollY i s'escriuen transform i opacity, que mou la gràfica.
-   L'alçada de pantalla es guarda: al mòbil canvia quan s'amaga la barra del navegador i feia saltar-ho tot. */
-const rows = $$('.row').map(el => ({el, h: el.querySelector('h3'), p: el.querySelector('p'), dir: +el.style.getPropertyValue('--dir') || 1, bx: null, top: 0, q: -1}));
-const fin = $('#parlem'), flood = $('#parlem .flood'), h1el = $('#h1'), frase = $('#frase');
-let VW = 0, VH = 0, fTop = 0, fH = 0, finTop = 0, floodK = 8, lastN = -1, lastDone = null, lastMid = null, lastA = -1, lastQ = -1;
-function measure(){
-  VW = document.documentElement.clientWidth; VH = innerHeight;
-  const y = scrollY;
-  rows.forEach(r => { r.top = r.el.getBoundingClientRect().top + y; r.bx = r.el.querySelector('.bx'); r.q = -1 });
-  const fr = frase.getBoundingClientRect(); fTop = fr.top + y; fH = fr.height;
-  finTop = fin.getBoundingClientRect().top + y;
-  floodK = 4.4 * Math.max(VW, VH, fin.offsetHeight) / Math.min(VW, VH); // el mateix radi que abans (220vmax): tapa tota la secció
-  lastN = lastA = lastQ = -1; lastDone = lastMid = null;
+/* ---------- res lligat al scroll ----------
+   Al mòbil, moure coses amb JavaScript a cada pas del scroll va a estrebades (el dit va per davant del codi).
+   Ara cada bloc es DISPARA una vegada quan entra a la pantalla i l'animació la fa el navegador sol: va fina encara que baixis de pressa. */
+const fin = $('#parlem'), frase = $('#frase');
+function setFlood(){ fin.style.setProperty('--fk', (4.4 * Math.max(innerWidth, innerHeight, fin.offsetHeight) / Math.min(innerWidth, innerHeight)).toFixed(2)) }
+function enter(el){
+  el.classList.add('in');
+  if (el.classList.contains('row')){ const b = el.querySelector('.bx'); if (b) b.classList.add('on') }
+  if (el === frase) words.forEach(w => w.classList.add('on'));
 }
-const cl01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
-function frame(){
-  tick = false;
-  const y = scrollY, still = calm.matches;
-  // titular: s'allunya
-  if (!still){
-    const a = cl01(y / (VH * .8));
-    if (a !== lastA){ lastA = a; h1el.style.transform = 'scale(' + (1 + a * .22).toFixed(3) + ')'; h1el.style.opacity = Math.max(0, 1 - a * 1.15).toFixed(3) }
-  }
-  // les tres línies entren pels costats
-  for (const r of rows){
-    const q = still ? 1 : cl01((VH * 1.02 - (r.top - y)) / (VH * .62));
-    if (q === r.q) continue; r.q = q;
-    if (!still){
-      const e = 1 - Math.pow(1 - q, 3), o = Math.min(1, q * 1.6).toFixed(3);
-      r.h.style.transform = 'translate3d(' + ((1 - e) * r.dir * .78 * VW).toFixed(1) + 'px,0,0)'; r.h.style.opacity = o;
-      r.p.style.transform = 'translate3d(' + ((1 - e) * r.dir * -.56 * VW).toFixed(1) + 'px,0,0)'; r.p.style.opacity = o;
-    }
-    if (r.bx) r.bx.classList.toggle('on', q > .7);
-  }
-  // la frase s'il·lumina paraula a paraula
-  if (words.length){
-    const t = fTop - y;
-    const p = still ? 1 : cl01((VH * .95 - t) / (VH * .95 - (VH * .9 - fH) / 2));
-    const n = Math.round(Math.min(1, p / .8) * words.length), done = p > .88;
-    if (n !== lastN){ lastN = n; words.forEach((w, i) => { if (!w.classList.contains('bx')) w.classList.toggle('on', i < n) }) }
-    if (done !== lastDone){ lastDone = done; fbx.forEach(e => e.classList.toggle('on', done)) }
-  }
-  // el final: el vermell creix des de baix
-  const ft = finTop - y, q = still ? 1 : cl01((VH - ft) / (VH * .9));
-  if (q !== lastQ){ lastQ = q; flood.style.transform = 'scale(' + (q * q * floodK).toFixed(3) + ')' }
-  const mid = y > VH * .35 && ft > VH * .3;
-  if (mid !== lastMid){ lastMid = mid; root.classList.toggle('mid', mid) }
-}
-let fbx = [];
 
 /* ---------- requadre vermell amb el mateix marge pels quatre costats ----------
    Es mesura la tinta real de la paraula (alçada i baixada de les lletres) i el requadre s'hi ajusta. */
@@ -330,22 +295,34 @@ function fitBoxes(){
   });
 }
 
-let tick = false, wLast = 0;
-function ask(){ if (!tick){ tick = true; requestAnimationFrame(frame) } }
-addEventListener('scroll', ask, {passive:true});
+let wLast = 0;
 // al mòbil, «resize» salta cada cop que s'amaga la barra del navegador: només es torna a mesurar si canvia l'AMPLADA
-function relayout(){ fitBoxes(); measure(); ask() }
+function relayout(){ fitBoxes(); setFlood() }
 addEventListener('resize', () => { if (innerWidth !== wLast){ wLast = innerWidth; requestAnimationFrame(relayout) } });
 addEventListener('orientationchange', () => setTimeout(relayout, 300));
 
 /* ---------- entren amb el scroll (una vegada) ---------- */
-if ('IntersectionObserver' in window){
+const still = () => calm.matches;
+if ('IntersectionObserver' in window && !still()){
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
   }), {threshold:.25});
   $$('[data-r]').forEach(e => io.observe(e));
-} else $$('[data-r]').forEach(e => e.classList.add('in'));
+  // els blocs grans: es disparen quan ja es veuen bé
+  const big = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    enter(e.target); big.unobserve(e.target);
+  }), {threshold:.3, rootMargin:'0px 0px -8% 0px'});
+  $$('.row').forEach(e => big.observe(e)); big.observe(frase);
+  const end = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fin.classList.add('in'); end.disconnect() } }), {threshold:.22});
+  end.observe(fin);
+  // el canvi d'idioma només es veu a dalt de tot i al final
+  const vis = new Map();
+  const upd = es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); root.classList.toggle('mid', ![...vis.values()].some(Boolean)) };
+  new IntersectionObserver(upd, {threshold:.6}).observe($('#top'));   // se'n va quan la portada ja marxa
+  new IntersectionObserver(upd, {threshold:.85}).observe(fin);        // torna quan el final ja ho ocupa tot
+} else { $$('[data-r]').forEach(e => e.classList.add('in')); $$('.row').forEach(enter); enter(frase); fin.classList.add('in') }
 
 $('.cue').addEventListener('click', e => { e.preventDefault(); $('#fem').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}) });
 let l0 = 'ca'; try{ if (localStorage.getItem('qr_lang') === 'es') l0 = 'es' }catch(e){}
