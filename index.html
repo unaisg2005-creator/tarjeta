@@ -51,8 +51,8 @@ em::after,.mk::after{content:"";position:absolute;left:-.05em;right:-.05em;botto
 .lang[data-l=es] .pill{transform:translateX(46px)}
 .lang button[aria-pressed=true]{color:var(--hero)}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.hg{position:relative;z-index:2;flex:1;display:grid;align-content:center;gap:clamp(18px,4vw,40px);padding-top:6px;padding-bottom:max(28px,env(safe-area-inset-bottom))}
-@media (min-width:900px){.hg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.hg{position:relative;z-index:2;flex:1;display:grid;align-content:start;gap:clamp(18px,4vw,40px);padding-top:clamp(8px,3vh,32px);padding-bottom:max(28px,env(safe-area-inset-bottom))}
+@media (min-width:900px){.hg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;align-content:center;padding-top:6px}}
 .hero h1{font-size:clamp(62px,17vw,168px);line-height:.84;letter-spacing:-.045em}
 .sub{font-size:clamp(21px,5.4vw,34px);font-weight:700;margin-top:clamp(12px,2.4vw,22px);line-height:1.15}
 .js .sub>span{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease) .45s,transform .6s var(--ease) .45s}
@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 :root[data-v=a] .shd{background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent)}
 .tk{position:relative;background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;padding:14px 14px 8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);--mark:var(--red)}
 :root[data-v=a] .tk,:root[data-v=b] .tk{--mark:#0a0a0a}
-.tk::before,.tk::after{content:"";position:absolute;top:44px;width:22px;height:22px;border-radius:50%;background:var(--hero);border:2px solid #0a0a0a;transition:background .5s}
+.tk::before,.tk::after{content:"";position:absolute;top:44px;width:22px;height:22px;border-radius:50%;background:var(--hero);border:2px solid #0a0a0a;transition:background .5s;pointer-events:none}
 .tk::before{left:-12px;clip-path:inset(0 0 0 50%)}.tk::after{right:-12px;clip-path:inset(0 50% 0 0)}
 .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:800;border-bottom:2px dashed #0a0a0a;padding-bottom:9px;margin-bottom:12px}
 .meta b{color:var(--mark)}
@@ -81,7 +81,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 .prize .mk{--md:.4s}
 .zone canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23d9b44a' stroke='%230a0a0a' stroke-width='2'/%3E%3Ctext x='20' y='26' font-size='16' text-anchor='middle' font-family='sans-serif' font-weight='bold'%3E%E2%82%AC%3C/text%3E%3C/svg%3E") 20 20,crosshair;transition:opacity .45s ease-out,transform .6s var(--ease)}
 .won canvas{opacity:0;transform:scale(1.08);pointer-events:none}
-.stamp{position:absolute;right:-10px;top:52px;z-index:3;font-weight:900;font-size:clamp(16px,4.2vw,21px);line-height:1;padding:8px 10px 5px;border:3px solid var(--mark);color:var(--mark);background:rgba(255,255,255,.92);transform:rotate(-11deg) scale(2.6);opacity:0;pointer-events:none;border-radius:4px}
+.stamp{position:absolute;right:-12px;bottom:-16px;z-index:3;font-weight:900;font-size:clamp(14px,3.6vw,18px);line-height:1;padding:8px 10px 5px;border:3px solid var(--mark);color:var(--mark);background:rgba(255,255,255,.92);transform:rotate(-11deg) scale(2.6);opacity:0;pointer-events:none;border-radius:4px}
 .won-all .stamp{animation:slam .4s cubic-bezier(.5,0,.9,.5) .45s forwards}
 @keyframes slam{70%{opacity:1;transform:rotate(-11deg) scale(.92)}to{opacity:1;transform:rotate(-11deg) scale(1)}}
 .hint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:700}
@@ -92,7 +92,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 .won-all .hint{display:none}
 .go{margin-top:16px;text-align:center;visibility:hidden}
 .go a{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;font-weight:800;font-size:19px;background:var(--btn);color:var(--btnink);text-decoration:none;border-radius:999px;border:2px solid currentColor;transform:translateY(16px);opacity:0;transition:transform .6s var(--spring) .8s,opacity .4s .8s}
-:root[data-v=c] .go a{background:var(--red);color:#0a0a0a;border-color:#0a0a0a}
+:root[data-v=c] .go a{background:var(--red);color:#fff;border-color:#0a0a0a}
 .won-all .go{visibility:visible}.won-all .go a{transform:none;opacity:1}
 .won-all .go a:active{transform:scale(.96);transition-duration:.1s;transition-delay:0s}
 .go i{font-style:normal;display:inline-block;animation:bob 1.6s ease-in-out infinite}
@@ -236,6 +236,8 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 @keyframes shine{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 @media (hover:hover) and (pointer:fine){.b:hover{transform:translateY(-2px)}.b:not(.f):hover{background:rgba(127,127,127,.15)}}
 .b svg{width:22px;height:22px;flex:none}
+:root[data-v=c] .b.f{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+:root[data-v=c] .b:not(.f){background:#fff;color:#0a0a0a;border-color:#0a0a0a}
 .ct{margin-top:30px;font-size:21px;line-height:1.6;font-weight:600}
 .ct a{text-decoration:none;font-weight:800;border-bottom:2px solid currentColor}
 .sm{margin-top:44px;font-size:14px}
@@ -243,7 +245,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 .fab.on{transform:translate(-50%,0);visibility:visible;transition:transform .55s var(--spring),visibility 0s}
 .fab.on:active{transform:translate(-50%,0) scale(.96);transition-duration:.12s}
 .fab svg{width:20px;height:20px}
-:root[data-v=c] .fab{background:var(--red);color:#0a0a0a}
+:root[data-v=c] .fab{background:var(--red);color:#fff}
 :root[data-v=a] .fab{border-color:#fff}
 </style>
 <section class="end" id="end"><div class="w">
@@ -365,6 +367,7 @@ function Foil(zone,o){
   cv.addEventListener('pointerdown',e=>{ if(f.won) return; down=true; moved=0; last=pt(e); lt=performance.now(); scrOn();
     if(o.big){ used=true; try{cv.setPointerCapture(e.pointerId)}catch(_){}; e.preventDefault(); stroke(last,last) } });
   cv.addEventListener('pointermove',e=>{ const p=pt(e); if(o.big&&fine&&w) f.ts=p[0]/w*1.1-.05;
+    if(!down&&!f.won&&o.big&&e.pointerType==='mouse'&&(e.buttons&1)){ down=true; moved=0; last=p; lt=performance.now(); used=true; scrOn() }
     if(!down||f.won) return; const dist=Math.hypot(p[0]-last[0],p[1]-last[1]);
     moved+=dist; const now=performance.now(); scrSpeed(dist/Math.max(1,now-lt)*16); lt=now;
     if(o.big||moved>8){ used=true; stroke(last,p); if(Math.random()<.7) dust(e.clientX,e.clientY,2) }
@@ -497,7 +500,7 @@ io.unobserve($('#h1')); seen.add('h1'); seen.add('sub');
 requestAnimationFrame(()=>{ $('#h1').classList.add('in'); $('#sub').classList.add('in'); dropIn() });
 const ro=new ResizeObserver(()=>{ foils.forEach(f=>f.size()); kick() }); ro.observe(document.body);
 document.fonts&&document.fonts.ready.then(()=>{ foils.forEach(f=>f.relabel()); kick() });
-window.__qr={foils,got,setL,setV,get L(){return L}};
+window.__qr={foils,got,hero,setL,setV,get L(){return L}};
 }
 </script>
 </body>
