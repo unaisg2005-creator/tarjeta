@@ -145,7 +145,6 @@ main{transition:opacity .14s linear}
   .sda #frase{view-timeline:--fr block}
   .sda #real .wd{transition:none;animation:wdOn linear both;animation-timeline:--fr;animation-range:cover calc(var(--a,0)*1%) cover calc(var(--b,10)*1%)}
   .sda #real .wd.bx{opacity:1;animation:none}
-  .sda #real .wd.bx::before{transition:none;animation:sweep cubic-bezier(.65,0,.35,1) both;animation-timeline:--fr;animation-range:cover calc(var(--a,0)*1%) cover calc(var(--b,10)*1%)}
   .sda #parlem{view-timeline:--fin block}
   .sda #parlem .flood{transition:none;animation:floodIn cubic-bezier(.3,0,.75,.4) both;animation-timeline:--fin;animation-range:entry 0% entry 90%}
 }
@@ -274,11 +273,12 @@ function paint(l){
     '<span class="trio">' + wd(ws[nk - 1] + ' ' + ws[nk], ' k') + wd(ws[nk + 1] + ' ' + ws[nk + 2], ' k k2') + wd(ws[nk + 3] + ' ' + ws[nk + 4], ' k k3') + '</span>';
   $$('#frase .bx').forEach(e => { e.dataset.t = e.textContent; });
   words = $$('#frase .wd');
-  words.forEach((w, i) => { w.style.setProperty('--wd', (i * .09).toFixed(2) + 's'); if (w.classList.contains('bx')) w.style.setProperty('--sd', (i * .09 + .25).toFixed(2) + 's');
+  words.forEach((w, i) => { w.style.setProperty('--wd', (i * .09).toFixed(2) + 's'); if (w.classList.contains('bx')) w.style.setProperty('--sd', (SDA ? (i - (words.length - 3)) * .18 : i * .09 + .25).toFixed(2) + 's');
     // amb línia de temps de scroll: de la primera paraula (4 %) a l'última (uns 46 %) del pas de la frase per la pantalla
     const a = 4 + 42 * i / words.length; w.style.setProperty('--a', a.toFixed(1)); w.style.setProperty('--b', (a + (w.classList.contains('bx') ? 7 : 4)).toFixed(1)) });
   // si ja havien entrat (canvi d'idioma), es tornen a mostrar
-  if (frase.classList.contains('in')) words.forEach(w => w.classList.add('on'));
+  if (frase.classList.contains('in')) enter(frase);
+  if (frase.classList.contains('fin')) trio();
   $$('.row.in .bx').forEach(b => b.classList.add('on'));
   if (ready) relayout();
 }
@@ -296,12 +296,14 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.data
 /* ---------- res lligat al scroll ----------
    Al mòbil, moure coses amb JavaScript a cada pas del scroll va a estrebades (el dit va per davant del codi).
    Ara cada bloc es DISPARA una vegada quan entra a la pantalla i l'animació la fa el navegador sol: va fina encara que baixis de pressa. */
-const fin = $('#parlem'), frase = $('#frase');
+const fin = $('#parlem'), frase = $('#frase'), SDA = root.classList.contains('sda');
 function setFlood(){ fin.style.setProperty('--fk', (4.4 * Math.max(innerWidth, innerHeight, fin.offsetHeight) / Math.min(innerWidth, innerHeight)).toFixed(2)) }
+function trio(){ frase.classList.add('fin'); words.forEach(w => { if (w.classList.contains('bx')) w.classList.add('on') }) }
 function enter(el){
   el.classList.add('in');
   if (el.classList.contains('row')){ const b = el.querySelector('.bx'); if (b) b.classList.add('on') }
-  if (el === frase) words.forEach(w => w.classList.add('on'));
+  // amb scroll del navegador, les tres paraules finals no es toquen aquí: les marca «trio()» quan la frase ja es veu sencera
+  if (el === frase) words.forEach(w => { if (!SDA || !w.classList.contains('bx')) w.classList.add('on') });
 }
 
 /* ---------- requadre vermell amb el mateix marge pels quatre costats ----------
@@ -341,6 +343,9 @@ if ('IntersectionObserver' in window && !still()){
     enter(e.target); big.unobserve(e.target);
   }), {threshold:.3, rootMargin:'0px 0px -8% 0px'});
   $$('.row').forEach(e => big.observe(e)); big.observe(frase);
+  // «el local, el producte, la gent»: el subratllador hi passa quan la frase ja es veu gairebé sencera (no depèn del scroll: sempre surt)
+  const tri = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ trio(); tri.disconnect() } }), {threshold:.8});
+  tri.observe(frase);
   const end = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fin.classList.add('in'); end.disconnect() } }), {threshold:.22});
   end.observe(fin);
   // el canvi d'idioma només es veu a dalt de tot i al final
@@ -348,7 +353,7 @@ if ('IntersectionObserver' in window && !still()){
   const upd = es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); root.classList.toggle('mid', ![...vis.values()].some(Boolean)) };
   new IntersectionObserver(upd, {threshold:.85}).observe($('#top'));   // se'n va quan la portada ja marxa
   new IntersectionObserver(upd, {threshold:.85}).observe(fin);        // torna quan el final ja ho ocupa tot
-} else { $$('[data-r]').forEach(e => e.classList.add('in')); $$('.row').forEach(enter); enter(frase); fin.classList.add('in') }
+} else { $$('[data-r]').forEach(e => e.classList.add('in')); $$('.row').forEach(enter); enter(frase); trio(); fin.classList.add('in') }
 
 $('.cue').addEventListener('click', e => { e.preventDefault(); $('#fem').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}) });
 let l0 = 'ca'; try{ if (localStorage.getItem('qr_lang') === 'es') l0 = 'es' }catch(e){}
