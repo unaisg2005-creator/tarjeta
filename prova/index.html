@@ -145,6 +145,12 @@ main{transition:opacity .14s linear}
   .sda #frase{view-timeline:--fr block}
   .sda #real .wd{transition:none;animation:wdOn linear both;animation-timeline:--fr;animation-range:cover calc(var(--a,0)*1%) cover calc(var(--b,10)*1%)}
   .sda #real .wd.bx{opacity:1;animation:none}
+  /* les tres paraules finals: el subratllador també va lligat al dit, amb trams fixos (sense variables posades per JS) */
+  .sda #real .trio .bx::before{transition:none;animation:sweep cubic-bezier(.65,0,.35,1) both;animation-timeline:--fr;animation-range:cover 30% cover 38%}
+  .sda #real .trio .k2::before{animation-range:cover 35% cover 43%}
+  .sda #real .trio .k3::before{animation-range:cover 40% cover 48%}
+  /* xarxa de seguretat: si en arribar al final alguna no s'ha pintat, es pinta sola */
+  .sda #frase.fix .trio .bx::before{animation:none;transform:none;transition:transform .6s var(--io)}
   .sda #parlem{view-timeline:--fin block}
   .sda #parlem .flood{transition:none;animation:floodIn cubic-bezier(.3,0,.75,.4) both;animation-timeline:--fin;animation-range:entry 0% entry 90%}
 }
@@ -275,7 +281,7 @@ function paint(l){
   words = $$('#frase .wd');
   words.forEach((w, i) => { w.style.setProperty('--wd', (i * .09).toFixed(2) + 's'); if (w.classList.contains('bx')) w.style.setProperty('--sd', (SDA ? (i - (words.length - 3)) * .18 : i * .09 + .25).toFixed(2) + 's');
     // amb línia de temps de scroll: de la primera paraula (4 %) a l'última (uns 46 %) del pas de la frase per la pantalla
-    const a = 4 + 42 * i / words.length; w.style.setProperty('--a', a.toFixed(1)); w.style.setProperty('--b', (a + (w.classList.contains('bx') ? 7 : 4)).toFixed(1)) });
+    const a = 4 + 26 * i / Math.max(1, words.length - 3); w.style.setProperty('--a', a.toFixed(1)); w.style.setProperty('--b', (a + (w.classList.contains('bx') ? 7 : 4)).toFixed(1)) });
   // si ja havien entrat (canvi d'idioma), es tornen a mostrar
   if (frase.classList.contains('in')) enter(frase);
   if (frase.classList.contains('fin')) trio();
@@ -346,6 +352,9 @@ if ('IntersectionObserver' in window && !still()){
   // «el local, el producte, la gent»: el subratllador hi passa quan la frase ja es veu gairebé sencera (no depèn del scroll: sempre surt)
   const tri = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ trio(); tri.disconnect() } }), {threshold:.8});
   tri.observe(frase);
+  if (SDA){ const chk = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+      const bad = $$('#frase .trio .bx').some(w => { const m = getComputedStyle(w, '::before').transform.match(/matrix\(([^,]+)/); return m && parseFloat(m[1]) < .99 });
+      if (bad) frase.classList.add('fix') }), {threshold:.5}); chk.observe(fin) }
   const end = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fin.classList.add('in'); end.disconnect() } }), {threshold:.22});
   end.observe(fin);
   // el canvi d'idioma només es veu a dalt de tot i al final
