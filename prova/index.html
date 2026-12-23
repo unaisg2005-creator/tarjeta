@@ -149,8 +149,14 @@ main{transition:opacity .14s linear}
   .sda #real .trio .bx::before{transition:none;animation:sweep cubic-bezier(.65,0,.35,1) both;animation-timeline:--fr;animation-range:cover 30% cover 38%}
   .sda #real .trio .k2::before{animation-range:cover 35% cover 43%}
   .sda #real .trio .k3::before{animation-range:cover 40% cover 48%}
-  /* xarxa de seguretat: si en arribar al final alguna no s'ha pintat, es pinta sola */
-  .sda #frase.fix .trio .bx::before{animation:none;transform:none;transition:transform .6s var(--io)}
+  /* XARXA DE SEGURETAT (classe «ok», la posa el JS quan el bloc ja ha passat la línia on l'animació ha d'haver acabat):
+     es deixa anar l'animació de scroll i el bloc queda en el seu estat final. Si l'animació ha anat bé, no es nota;
+     si el navegador l'ha deixat encallada, el bloc acaba d'entrar sol. Res no es pot quedar sense pintar. */
+  .sda .row.ok h3,.sda .row.ok p{animation:none;transform:none;opacity:1;transition:transform .5s var(--io),opacity .5s linear}
+  .sda .row.ok .bx::before{animation:none;transform:none;transition:transform .5s var(--io)}
+  .sda #frase.ok .wd{animation:none;opacity:1;transition:opacity .4s linear}
+  .sda #frase.ok .trio .bx::before{animation:none;transform:none;transition:transform .6s var(--io)}
+  .sda #parlem.ok .flood{animation:none;transform:scale(var(--fk,8));transition:transform .6s var(--io)}
   .sda #parlem{view-timeline:--fin block}
   .sda #parlem .flood{transition:none;animation:floodIn cubic-bezier(.3,0,.75,.4) both;animation-timeline:--fin;animation-range:entry 0% entry 90%}
 }
@@ -352,9 +358,19 @@ if ('IntersectionObserver' in window && !still()){
   // «el local, el producte, la gent»: el subratllador hi passa quan la frase ja es veu gairebé sencera (no depèn del scroll: sempre surt)
   const tri = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ trio(); tri.disconnect() } }), {threshold:.8});
   tri.observe(frase);
-  if (SDA){ const chk = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-      const bad = $$('#frase .trio .bx').some(w => { const m = getComputedStyle(w, '::before').transform.match(/matrix\(([^,]+)/); return m && parseFloat(m[1]) < .99 });
-      if (bad) frase.classList.add('fix') }), {threshold:.5}); chk.observe(fin) }
+  if (SDA){
+    // xarxa de seguretat (vegeu el CSS): «ok» quan el bloc ha passat la línia; es treu quan torna a quedar sota la pantalla,
+    // perquè en tornar a baixar el moviment torni a anar lligat al dit
+    const steps = Array.from({length:21}, (_, i) => i / 20);
+    const settle = (els, line) => { const o = new IntersectionObserver(es => es.forEach(e => {
+        const r = e.boundingClientRect, rb = e.rootBounds; if (!rb) return;
+        if (r.bottom <= rb.bottom + 1 || r.top <= 0) e.target.classList.add('ok');
+      }), {threshold:steps, rootMargin:'0px 0px -' + line + '% 0px'}); els.forEach(e => o.observe(e)) };
+    settle($$('.row'), 42); settle([frase], 30);
+    new IntersectionObserver(es => es.forEach(e => { if (e.boundingClientRect.top <= innerHeight * .08) fin.classList.add('ok') }), {threshold:steps}).observe(fin);
+    const back = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('ok') }), {threshold:0});
+    [...$$('.row'), frase, fin].forEach(e => back.observe(e));
+  }
   const end = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fin.classList.add('in'); end.disconnect() } }), {threshold:.22});
   end.observe(fin);
   // el canvi d'idioma només es veu a dalt de tot i al final
