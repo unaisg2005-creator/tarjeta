@@ -365,9 +365,10 @@ if ('IntersectionObserver' in window && !still()){
     const settle = (els, line) => { const o = new IntersectionObserver(es => es.forEach(e => {
         const r = e.boundingClientRect, rb = e.rootBounds; if (!rb) return;
         if (r.bottom <= rb.bottom + 1 || r.top <= 0) e.target.classList.add('ok');
+        else e.target.classList.remove('ok');   // en tornar a pujar, quan el bloc torna a baixar de la línia, el moviment es desfà lligat al dit
       }), {threshold:steps, rootMargin:'0px 0px -' + line + '% 0px'}); els.forEach(e => o.observe(e)) };
     settle($$('.row'), 42); settle([frase], 30);
-    new IntersectionObserver(es => es.forEach(e => { if (e.boundingClientRect.top <= innerHeight * .08) fin.classList.add('ok') }), {threshold:steps}).observe(fin);
+    new IntersectionObserver(es => es.forEach(e => { fin.classList.toggle('ok', e.boundingClientRect.top <= innerHeight * .08) }), {threshold:steps}).observe(fin);
     const back = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('ok') }), {threshold:0});
     [...$$('.row'), frase, fin].forEach(e => back.observe(e));
   }
