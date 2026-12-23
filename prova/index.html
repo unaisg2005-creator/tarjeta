@@ -106,6 +106,9 @@ html:not(.js) #parlem .flood{transform:scale(8)}
 #parlem .btn{box-shadow:0 0 0 2.5px var(--w) inset}
 #parlem .btn.f{background:var(--w);color:var(--r)}
 #parlem .loc{color:var(--w)}
+/* la línia de la IA: mateixa lletra i mida, tota en majúscules perquè destaqui una mica */
+.loc.ia{text-transform:uppercase;letter-spacing:.07em;max-width:23em;opacity:1}
+.loc.ia span{display:block;margin-top:.75em}
 #parlem :focus-visible{outline-color:var(--w)}
 #parlem h2{font-size:min(15.5vw,170px);white-space:nowrap;letter-spacing:-.04em;padding:0}
 .btns{display:grid;gap:14px;width:min(100%,340px)}
@@ -225,7 +228,7 @@ main{transition:opacity .14s linear}
     <a class="btn" id="tel" href="#parlem" data-k="tel">trucar</a>
   </div>
   <p class="num" id="num" data-r style="--rd:.14s"></p>
-  <p class="loc" data-r style="--rd:.22s" data-k="ia">treballem amb intel·ligència artificial. el criteri el posem nosaltres.</p>
+  <p class="loc ia" data-r style="--rd:.22s" data-k="ia">treballem amb intel·ligència artificial. el criteri el posem nosaltres.<span>l’adaptem al teu negoci: explica’ns què necessites.</span></p>
 </section>
 </main>
 
@@ -244,14 +247,14 @@ const T = {
       c2t:'contingut per a <span class="bx">xarxes.</span>',c2p:'reels, fotos i anuncis.',
       c3t:'la web <span class="bx">prèmium.</span>',c3p:"aquesta no s'explica aquí. te l'ensenyem en una reunió.",
       frase:'res inventat. tot surt del que ja és teu: el local, el producte, la gent.',
-      h2c:'en parlem?',ia:'treballem amb intel·ligència artificial. el criteri el posem nosaltres.',tel:'trucar',msg:'Hola, tinc la vostra targeta.'},
+      h2c:'en parlem?',ia:'treballem amb intel·ligència artificial. el criteri el posem nosaltres.<span>l’adaptem al teu negoci: explica’ns què necessites.</span>',tel:'trucar',msg:'Hola, tinc la vostra targeta.'},
   es:{title:'no es una tarjeta.',h1:'a tu negocio le falta esto.',h1a:'a tu',h1b:'negocio',h1c:'le falta',h1d:'esto.',cue:'continúa',
       h2:'cada cosa, por separado.',
       c1t:'una <span class="bx">web.</span>',c1p:'a medida de tu negocio. con tus fotos, tus colores y tu manera de hablar.',
       c2t:'contenido para <span class="bx">redes.</span>',c2p:'reels, fotos y anuncios.',
       c3t:'la web <span class="bx">prémium.</span>',c3p:'esta no se explica aquí. te la enseñamos en una reunión.',
       frase:'nada inventado. todo sale de lo que ya es tuyo: el local, el producto, la gente.',
-      h2c:'¿hablamos?',ia:'trabajamos con inteligencia artificial. el criterio lo ponemos nosotros.',tel:'llamar',msg:'Hola, tengo vuestra tarjeta.'}
+      h2c:'¿hablamos?',ia:'trabajamos con inteligencia artificial. el criterio lo ponemos nosotros.<span>la adaptamos a tu negocio: cuéntanos qué necesitas.</span>',tel:'llamar',msg:'Hola, tengo vuestra tarjeta.'}
 };
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
