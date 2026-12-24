@@ -183,6 +183,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
 .peu p{font:400 24px/1.1 var(--serif)}
 .peu small{font-size:14px;opacity:.85}
 
+@media (max-width:359px){.tabs{position:static}}   /* en pantalles molt estretes les pestanyes fan tres files: no es queden enganxades */
 /* ---------- ordinador i tauleta ---------- */
 @media (min-width:700px){
   .rooms{grid-template-columns:repeat(3,1fr);gap:22px}
@@ -191,8 +192,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
   .blks{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 40px}
   .pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px)}
   .pl-list button{font-size:clamp(22px,2.9vw,34px)}
-  .on-g{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
-  .day{font-size:13.5px;padding:14px 0 16px}
+  .week{gap:6px;max-width:560px}
+  .day{font-size:14px;padding:14px 0 16px}
   .day.off span{font-size:13px}
 }
 @media (min-width:960px){
@@ -214,6 +215,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
   .ara{margin-top:22px;font-size:16px}
   .hero .btns{margin-top:28px}
   .tabs{margin-top:28px}
+  .on-g{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
 }
 @media (hover:hover) and (pointer:fine){
   .btn:hover,.mbtn:hover,.tabs button:hover{background:var(--g);color:var(--bg);border-color:var(--g)}
@@ -563,7 +565,7 @@ function setFull(i){
   $$('#tabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 });
   $$('#fulls .full').forEach((f, k) => { f.hidden = k !== i });
   /* si ja s'havia baixat per dins d'un full llarg, el nou comença a dalt (es mira una sola vegada, en tocar) */
-  const tabs = $('#tabs'), top = $('#fulls').getBoundingClientRect().top, lim = tabs.getBoundingClientRect().bottom;
+  const top = $('#fulls').getBoundingClientRect().top, lim = Math.max($('#tabs').getBoundingClientRect().bottom, $('.bar').offsetHeight);
   if (top < lim - 1) scrollBy({top: top - lim - 10, behavior: calm.matches ? 'auto' : 'smooth'});
 }
 
