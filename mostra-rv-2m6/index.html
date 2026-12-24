@@ -85,7 +85,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
 
 /* ---------- portada: la terrassa de la plaça ---------- */
 .hero{display:grid}
-.hero-media{position:relative;overflow:hidden;background:#cdbfa8;height:clamp(250px,48svh,460px)}
+.hero-media{position:relative;overflow:hidden;overflow:clip;background:#cdbfa8;height:clamp(250px,48svh,460px)}
 .hero-media .ph,.hero-media picture,.hero-media img,.hero-v{position:absolute;inset:0;width:100%;height:100%}
 .hero-media img,.hero-v{object-fit:cover;object-position:50% 46%}
 .hero-v{opacity:0;transition:opacity .6s var(--out)}
@@ -228,8 +228,9 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
 }
 
 /* ---------- moviment ----------
-   Entrada de la portada (una vegada, en carregar) i UNA cosa lligada al scroll, amb CSS i només amb transform:
-   la foto de la portada s'acosta una mica mentre marxa de la pantalla, i torna igual en pujar (depèn de la posició). */
+   Només l'entrada de la portada (una vegada, en carregar) i les respostes al toc (menú, plats, pestanyes, botons).
+   RES va lligat al scroll: es van provar dos efectes amb CSS (estrella que gira, foto que s'acosta) i amb la CPU frenada ×4
+   feien perdre fotogrames en arrossegar amb el dit, així que s'han tret. Baixant i pujant la pàgina és idèntica. */
 @media (prefers-reduced-motion:no-preference){
   .hero-media .ph{animation:foto .9s var(--out) both}
   .hero-txt>*{animation:puja .6s var(--out) both}
@@ -238,10 +239,6 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--g);text-wrap:ba
   .hero-txt>:nth-child(4){animation-delay:165ms;animation-duration:.5s}
   @keyframes foto{from{transform:scale(1.06)}}
   @keyframes puja{from{opacity:0;transform:translateY(12px)}}
-  @supports (animation-timeline:scroll()){
-    .hero-media img{animation:acosta linear both;animation-timeline:view(block);animation-range:exit 0% exit 100%}
-    @keyframes acosta{to{transform:scale(1.08)}}
-  }
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
