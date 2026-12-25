@@ -10,7 +10,7 @@
 <title>Rosa dels Vents · Restaurant · Reus</title>
 <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/terrassa-1000.webp" type="image/webp">
+<link rel="preload" as="image" href="img/vol0.jpg">
 <style>
 @font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(fonts/young-serif.woff2) format("woff2")}
 @font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(fonts/albert-sans.woff2) format("woff2")}
@@ -56,16 +56,16 @@ svg.st{fill:currentColor}
 .b.g{border-color:var(--gr);color:var(--gr)}.b.g.f{background:var(--gr);color:var(--cr)}
 
 /* ---------- portada ---------- */
-.vol{position:relative;height:360vh;background:#1b0d0b}
+.vol{position:relative;height:330vh;background:#1b0d0b}
 .hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip;color:var(--cr);background:#1b0d0b}
-#cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
+#cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .18s linear}
 #cv.ok{opacity:1}
 .vt{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(46px + env(safe-area-inset-bottom));opacity:var(--vt,0);transform:translateY(calc((1 - var(--vt,0))*30px))}
 .vt b{display:block;font:400 clamp(44px,12vw,96px)/1 var(--serif)}
 .vt span{font-size:18px}
 .vp{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));height:3px;border-radius:3px;background:rgba(244,236,223,.22);opacity:var(--vo,0)}
 .vp i{display:block;height:100%;border-radius:3px;background:var(--or);transform:scaleX(var(--fl,0));transform-origin:left}
-.hm{position:absolute;inset:0;transform:scale(calc(1.06 + var(--hp,0)*.22));transform-origin:50% 40%;will-change:transform}
+.hm{position:absolute;inset:0}
 .hm video{position:absolute;inset:0;opacity:0;transition:opacity .8s}
 .hm video.ok{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,6,.55) 0,rgba(20,8,6,.05) 30%,rgba(20,8,6,.15) 48%,rgba(40,8,12,.92) 100%);pointer-events:none;opacity:calc(1 - var(--vo,0)*.55)}
@@ -86,7 +86,7 @@ svg.st{fill:currentColor}
 .seg{position:absolute;z-index:3;right:16px;top:calc(84px + env(safe-area-inset-top));width:104px;height:104px;transform:rotate(calc(var(--sy,0)*.25deg));will-change:transform}
 .seg svg{width:100%;height:100%;overflow:visible}
 .seg text{font:600 11.5px var(--sans);letter-spacing:.21em;text-transform:uppercase;fill:var(--cr)}
-.seg .c{position:absolute;inset:34px;color:var(--or)}
+.seg svg.c{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;color:var(--or)}
 
 /* ---------- cinta ---------- */
 .cinta{position:relative;z-index:4;margin:-26px -8vw 0;transform:rotate(-3deg);background:var(--or);color:var(--gr2);overflow:hidden;padding:13px 0;box-shadow:0 10px 30px rgba(40,8,12,.25)}
@@ -137,27 +137,38 @@ svg.st{fill:currentColor}
 .pas i{height:3px;flex:1;border-radius:3px;background:rgba(244,236,223,.25);overflow:hidden}
 .pas i::after{content:"";display:block;height:100%;background:var(--or);transform:scaleX(var(--f,0));transform-origin:left}
 
-/* ---------- carta ---------- */
-.carta{background:var(--cr);padding:90px 0 80px;border-radius:34px 34px 0 0;margin-top:-34px;position:relative;z-index:2}
-.carta h2{font-size:clamp(46px,13vw,90px);color:var(--gr);padding:0 22px;margin-bottom:22px}
-.tabs{position:relative;display:flex;gap:8px;overflow-x:auto;padding:0 22px 14px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(126,22,38,.35);color:var(--gr);font:600 14px var(--sans);white-space:nowrap;transition:background .25s,color .25s,transform .18s var(--e)}
-.tabs button[aria-selected=true]{background:var(--gr);color:var(--cr);border-color:var(--gr)}
-.tabs button:active{transform:scale(.95)}
-.full{padding:10px 22px 0}
-.full h3{font-size:30px;color:var(--gr)}
-.full .s{color:var(--gr);opacity:.8;margin-top:4px}
-.grp{margin-top:26px}
-.grp h4{display:flex;align-items:center;gap:8px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gr)}
-.grp h4 svg{width:12px;height:12px}
-.grp .sb{font-size:14px;opacity:.7;margin-top:2px}
-.grp ul{list-style:none;padding:0;margin-top:8px}
-.grp li{padding:11px 0;border-bottom:1px solid rgba(42,21,18,.13);opacity:0;transform:translateY(14px);animation:it .55s var(--e) forwards;animation-delay:calc(var(--i)*28ms)}
-.grp li.em{font-style:italic;color:var(--gr)}
-@keyframes it{to{opacity:1;transform:none}}
-.foot{margin-top:18px;font-size:14.5px;color:var(--gr)}
-.nota{padding:26px 22px 0;font-size:14.5px;opacity:.75}
+/* ---------- carta: una rosa dels vents que tria el menú ---------- */
+.carta{background:var(--cr);padding:58px 0 60px;border-radius:34px 34px 0 0;margin-top:-34px;position:relative;z-index:2;overflow:clip}
+.carta h2{font-size:clamp(46px,13vw,90px);color:var(--gr);padding:0 22px;text-align:center}
+.dial{position:relative;width:min(86vw,350px);aspect-ratio:1/.9;margin:12px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.dial .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .ring circle{fill:none;stroke:var(--gr);stroke-opacity:.28}
+.dial .ring .t{stroke-width:7;stroke-dasharray:1 6.07;stroke-opacity:.35}
+.agu{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.3,1.5,.5,1);color:var(--gr)}
+.dial.drag .agu{transition:none}
+.agu svg{width:100%;height:100%;display:block}
+.agu::before{content:"";position:absolute;left:50%;top:-9%;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:14px solid var(--or)}
+.dial button{position:absolute;left:var(--bx);top:var(--by);transform:translate(-50%,-50%);min-height:44px;padding:0 15px;border-radius:99px;background:var(--cr);border:1.5px solid rgba(126,22,38,.35);color:var(--gr);font:600 14px/1 var(--sans);white-space:nowrap;transition:background .3s,color .3s,scale .3s var(--e)}
+.dial button[aria-selected=true]{background:var(--gr);color:var(--cr);border-color:var(--gr);scale:1.1}
+.fulla{margin:10px 16px 0;background:#FFFBF3;border-radius:26px;box-shadow:0 18px 50px rgba(94,15,27,.13),inset 0 0 0 1px rgba(126,22,38,.12);overflow:hidden;color:var(--ink)}
+.fulla header{padding:20px 22px 0}
+.fulla h3{font-size:31px;color:var(--gr)}
+.fulla .s{color:var(--gr);opacity:.8;margin-top:5px;font-size:15.5px}
+.crs{display:flex;gap:20px;padding:14px 22px 0;border-bottom:1px solid rgba(126,22,38,.16);overflow-x:auto;scrollbar-width:none;position:relative}
+.crs::-webkit-scrollbar{display:none}
+.crs button{flex:none;min-height:44px;font:600 14px var(--sans);color:var(--gr);opacity:.65;border-bottom:3px solid transparent;transition:opacity .25s,border-color .25s}
+.crs button[aria-selected=true]{opacity:1;border-color:var(--or)}
+.pgs{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .4s var(--e)}
+.pgs::-webkit-scrollbar{display:none}
+.pg{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:12px 22px 22px}
+.pg .sb{font-size:14px;color:var(--gr);padding:6px 0 2px}
+.pg ul{list-style:none;padding:0}
+.pg li{position:relative;font:400 18px/1.25 var(--serif);padding:7.5px 0 7.5px 22px}
+.pg li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--or);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.gira .pg li{animation:it .5s var(--e) backwards;animation-delay:calc(var(--i)*30ms)}
+@keyframes it{from{opacity:0;transform:translateX(26px)}}
+.fulla .foot{padding:14px 22px 18px;font-size:14.5px;color:var(--gr);background:rgba(233,180,76,.2)}
+.nota{padding:22px 26px 0;font-size:14.5px;opacity:.8;text-align:center}
 
 /* ---------- on som ---------- */
 section.on{background:var(--cr2);padding:84px 22px 90px;border-radius:34px 34px 0 0;position:relative;z-index:3;margin-top:-1px}
@@ -182,10 +193,10 @@ section.on .hb{opacity:1;animation:none;margin-top:22px}
 .peu p{margin-top:16px;opacity:.8;font-size:15px}
 
 @media (min-width:900px){
-  .w,.frase,.on{padding-inline:8vw}.sh,.carta h2,.tabs,.full,.nota{padding-inline:8vw}.rail{padding-inline:8vw}
-  .hc{padding-inline:8vw;max-width:1100px}.hb .b{flex:none}.seg{right:8vw;width:140px;height:140px}.seg .c{inset:46px}
+  .w,.frase,.on{padding-inline:8vw}.sh,.carta h2,.nota{padding-inline:8vw}.rail{padding-inline:8vw}
+  .hc{padding-inline:8vw;max-width:1100px}.hb .b{flex:none}.seg{right:8vw;width:140px;height:140px}
   .pin{flex-direction:row;align-items:center;gap:6vw;padding-inline:8vw}.pin>div{flex:1;min-width:0}.pin>div:last-child{max-width:520px}.pila{height:70svh}.pin h2{font-size:clamp(60px,7vw,120px)}
-  .grp ul{columns:2;column-gap:40px}.grp li{break-inside:avoid}
+  .cw{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,1.3fr);gap:5vw;align-items:center;padding:20px 8vw 0}.dial{width:min(34vw,470px)}.fulla{margin:0}.carta h2{text-align:left}
   .on{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
 }
 @media (prefers-reduced-motion:reduce){
@@ -233,12 +244,12 @@ section.on .hb{opacity:1;animation:none;margin-top:22px}
 <main>
 <section class="vol" id="top"><div class="hero">
   <div class="hm" id="hm">
-    <picture><source type="image/avif" srcset="img/terrassa-640.avif 640w, img/terrassa-1000.avif 1000w" sizes="100vw"><source type="image/webp" srcset="img/terrassa-640.webp 640w, img/terrassa-1000.webp 1000w" sizes="100vw"><img id="himg" src="img/terrassa-1000.jpg" width="1000" height="1250" alt="" fetchpriority="high"></picture>
+    <img id="himg" src="img/vol0.jpg" width="640" height="854" alt="" fetchpriority="high">
     <video id="hv" muted loop playsinline preload="none" data-src="img/hero.mp4"></video>
     <canvas id="cv" aria-hidden="true"></canvas>
   </div>
   <div class="seg" aria-hidden="true">
-    <svg viewBox="0 0 120 120"><defs><path id="cir" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cir">Reus · 1991 · Rosa dels Vents · Reus · 1991 · </textPath></text></svg>
+    <svg viewBox="0 0 120 120"><defs><path id="cir" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cir" textLength="284" lengthAdjust="spacing">Rosa dels Vents · Reus · 1991 · </textPath></text></svg>
     <svg class="c st" viewBox="0 0 104 104"><use href="#st"/></svg>
   </div>
   <div class="hc">
@@ -276,8 +287,8 @@ section.on .hb{opacity:1;animation:none;margin-top:22px}
 
 <section class="carta" id="carta">
   <h2 data-k="carta"></h2>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div id="full"></div>
+  <div class="cw"><div class="dial" id="dial" role="tablist"></div>
+  <div class="fulla" id="full"></div></div>
   <p class="nota" data-k="nota"></p>
 </section>
 
@@ -428,16 +439,24 @@ const VID={};
 const pic=(n,sz,alt,w,h)=>'<picture><source type="image/avif" srcset="img/'+n+'-480.avif 480w, img/'+n+'-800.avif 800w" sizes="'+sz+'"><source type="image/webp" srcset="img/'+n+'-480.webp 480w, img/'+n+'-800.webp 800w" sizes="'+sz+'"><img src="img/'+n+'-800.jpg" width="'+w+'" height="'+h+'" loading="lazy" decoding="async" alt="'+esc(alt)+'"></picture>';
 let tab=0;
 
-function carta(){
-  const m=CARTA[tab];
-  let h='<article class="full"><h3>'+esc(m.t[L])+'</h3>'+(m.s[L]&&m.s[L]!==m.t[L]?'<p class="s">'+esc(m.s[L])+'</p>':''),n=0;
-  m.i.forEach(g=>{const a=g[L];
-    h+='<div class="grp"><h4>'+STAR+esc(a[0])+'</h4>'+(g.sub?'<p class="sb">'+esc(g.sub[L])+'</p>':'')+'<ul>';
-    a[1].split(' · ').forEach(it=>{const em=it[0]==='§';h+='<li'+(em?' class="em"':'')+' style="--i:'+(n++)+'">'+esc((em?it.slice(1):it).replace(' | ',' · '))+'</li>'});
-    h+='</ul></div>'});
-  if(m.foot)h+='<p class="foot">'+esc(m.foot[L])+'</p>';
-  $('#full').innerHTML=h+'</article>';
+const CURT={mare:{ca:'Mare Nostrum',es:'Mare Nostrum',en:'Mare Nostrum'}};
+let rot=0,cur=0;
+function carta(gira){
+  const m=CARTA[tab],F=$('#full'),noms=m.i.map(g=>g[L][0]);cur=0;
+  F.classList.remove('gira');
+  F.innerHTML='<header><h3>'+esc(m.t[L])+'</h3>'+(m.s[L]&&m.s[L]!==m.t[L]?'<p class="s">'+esc(m.s[L])+'</p>':'')+'</header>'+
+   '<div class="crs" role="tablist">'+noms.map((n,i)=>{const rp=noms.filter(q=>q===n).length>1;return '<button type="button" role="tab" data-c="'+i+'" aria-selected="'+(i===0)+'">'+esc(n)+(rp?' '+(i+1):'')+'</button>'}).join('')+'</div>'+
+   '<div class="pgs">'+m.i.map(g=>'<div class="pg">'+(g.sub?'<p class="sb">'+esc(g.sub[L])+'</p>':'')+'<ul>'+g[L][1].split(' · ').map((it,k)=>'<li style="--i:'+k+'">'+esc(it.replace('§','').replace(' | ',' · '))+'</li>').join('')+'</ul></div>').join('')+'</div>'+
+   (m.foot?'<p class="foot">'+esc(m.foot[L])+'</p>':'');
+  if(gira){void F.offsetWidth;F.classList.add('gira')}
+  const P=$('.pgs',F);let q=0;altPg(0);
+  P.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;const i=Math.round(P.scrollLeft/P.clientWidth);if(i!==cur){cur=i;altPg(i)}})},{passive:true});
 }
+function altPg(i){const F=$('#full'),P=$('.pgs',F),g=$$('.pg',F)[i],C=$('.crs',F);if(!g)return;P.style.height=g.offsetHeight+'px';
+  $$('.crs button',F).forEach((b,k)=>{b.setAttribute('aria-selected',k===i);if(k===i)C.scrollTo({left:b.offsetLeft-30,behavior:'smooth'})});
+  clearTimeout(altPg.t);altPg.t=setTimeout(measure,450)}
+function apunta(i,gira){tab=i;const g=i*72;rot+=((g-rot)%360+540)%360-180;$('#dial').style.setProperty('--r',rot+'deg');
+  $$('#dial button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));carta(gira)}
 function render(){
   const x=X[L],u=U[L],t=T[L];
   document.documentElement.lang=L;document.title=x.title;
@@ -456,8 +475,9 @@ function render(){
   $('#pila').innerHTML=SALES.map((s,i)=>'<figure class="rc">'+pic(s,'(min-width:900px) 40vw, 90vw',x.cs[i][0],800,1000)+'<figcaption><b>'+esc(x.cs[i][0])+'</b><span>'+esc(x.cs[i][1])+'</span></figcaption></figure>').join('');
   rooms=$$('.rc');
   // carta
-  $('#tabs').innerHTML=CARTA.map((m,i)=>'<button type="button" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'">'+esc(m.tab[L])+'</button>').join('');
-  carta();
+  $('#dial').innerHTML='<svg class="ring" viewBox="0 0 370 348" aria-hidden="true"><circle cx="185" cy="174" r="135"/><circle class="t" cx="185" cy="174" r="124"/></svg><div class="agu">'+STAR+'</div>'+
+   CARTA.map((m,i)=>{const a=(i*72-90)*Math.PI/180;return '<button type="button" role="tab" data-i="'+i+'" style="--bx:'+(50+Math.cos(a)*36).toFixed(1)+'%;--by:'+(50+Math.sin(a)*39).toFixed(1)+'%">'+esc((CURT[m.id]||m.tab)[L])+'</button>'}).join('');
+  apunta(tab);
   // horari
   const st=state();
   [['#est','#est1','#est2'],['#estb','#est1b','#est2b']].forEach(([a,b,c2])=>{$(a).classList.toggle('off',!st.open);$(b).textContent=st.open?t.open:t.closed;$(c2).textContent=st.txt?' · '+st.txt:''});
@@ -467,7 +487,7 @@ function render(){
 
 /* ---- motor de scroll: un sol listener passiu + rAF; només transform/opacity; cap lectura de mides dins del scroll ---- */
 let words=[],cards=[],rooms=[],lastW=-1,M={},raf=0,vh=innerHeight;
-const NF=55,R=document.documentElement.style,hero=$('.vol'),cv=$('#cv'),cx=cv.getContext('2d'),FR=[];let lastF=-1;
+const NF=90,R=document.documentElement.style,hero=$('.vol'),cv=$('#cv'),cx=cv.getContext('2d'),FR=[];let lastF=-1;
 const R0=document.documentElement.style,fr=$('#frase'),casa=$('#casa'),peu=$('#peu'),bar=$('#bar'),pas=$$('#pas i');
 const topOf=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 function measure(){vh=innerHeight;M={h:hero.offsetHeight,f:topOf(fr),fh:fr.offsetHeight,c:topOf(casa),ch:casa.offsetHeight,p:topOf(peu),ph:peu.offsetHeight}}
@@ -476,7 +496,7 @@ function tick(force){
   raf=0;const y=scrollY;
   const hp=cl(y/(vh*.55));
   if(y<M.h||force){R.setProperty('--hp',hp.toFixed(3));R.setProperty('--sy',y.toFixed(0));
-    if(NF){const fl=cl((y-vh*.12)/(M.h-vh*1.12));R.setProperty('--fl',fl.toFixed(3));R.setProperty('--vo',cl(fl*12).toFixed(2));R.setProperty('--vt',cl((fl-.82)/.14).toFixed(2));drawF(fl)}}
+    if(NF){flT=cl((y-vh*.1)/(M.h-vh*1.1));if(force)flC=flT;if(!fraf)fraf=requestAnimationFrame(volar)}}
   bar.classList.toggle('s',y>M.h-70);
   // frase
   const fp=cl((y+vh*.78-M.f)/(M.fh*.9+vh*.25)),wi=Math.round(fp*words.length);
@@ -495,13 +515,17 @@ function tick(force){
   const pp=cl((y+vh-M.p)/(M.ph*.9));R.setProperty('--pp',pp.toFixed(3));
 }
 /* vol: seqüència d'imatges lligada al scroll (endavant en baixar, enrere en pujar) */
+let flT=0,flC=0,fraf=0;
+function volar(){fraf=0;const d=flT-flC;flC=Math.abs(d)<.0008?flT:flC+d*.2;
+  R.setProperty('--fl',flC.toFixed(4));R.setProperty('--vo',cl(flC*12).toFixed(2));R.setProperty('--vt',cl((flC-.84)/.12).toFixed(2));drawF(flC);
+  if(flC!==flT)fraf=requestAnimationFrame(volar)}
 function drawF(fl){if(!NF)return;let i=Math.round(fl*(NF-1));while(i>0&&!(FR[i]&&FR[i].ok))i--;const im=FR[i];if(!im||!im.ok){return}
   cv.classList.toggle('ok',fl>0.004);if(i===lastF)return;lastF=i;
   const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 function sizeCv(){const d=Math.min(devicePixelRatio||1,1.25);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);lastF=-1}
-function loadF(){if(!NF||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sizeCv();let k=0;const next=()=>{if(k>=NF)return;const i=k++,im=new Image();im.decoding='async';im.onload=()=>{const fin=()=>{im.ok=true;if(i%6===0)tick(true);next()};im.decode?im.decode().then(fin,fin):fin()};im.onerror=next;im.src='img/vol/f_'+String(i).padStart(3,'0')+'.webp';FR[i]=im};next();next();next()}
+function loadF(){if(!NF||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sizeCv();let k=0;const next=()=>{if(k>=NF)return;const i=k++,im=new Image();im.decoding='async';im.onload=()=>{const fin=()=>{im.ok=true;if(i%6===0)tick(true);next()};im.decode?im.decode().then(fin,fin):fin()};im.onerror=next;im.src='img/'+(innerWidth>=900?'volg':'vol')+'/f_'+String(i).padStart(3,'0')+'.webp';FR[i]=im};next();next();next()}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>tick())},{passive:true});
-addEventListener('resize',()=>{sizeCv();measure();tick(true)});
+addEventListener('resize',()=>{sizeCv();altPg(cur);measure();tick(true)});
 
 /* carrusel: parallax de la foto i targeta activa segons el desplaçament horitzontal */
 const rail=$('#rail');let rr=0;
@@ -529,7 +553,15 @@ function setMenu(o){menu.classList.toggle('on',o);menu.inert=!o;mb.setAttribute(
 mb.onclick=()=>setMenu(!menu.classList.contains('on'));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;$$('#tabs button').forEach((x,i)=>x.setAttribute('aria-selected',i===tab));carta();const tb=$('#tabs');tb.scrollTo({left:b.offsetLeft-(tb.clientWidth-b.offsetWidth)/2,behavior:'smooth'})});
+/* la rosa: toca un vent o arrossega l'agulla */
+(()=>{const D=$('#dial');let on=false,mv=false,id;const ang=e=>{const r=D.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI+90};let a0=0,r0=0;
+ D.addEventListener('pointerdown',e=>{on=true;mv=false;id=e.pointerId;a0=ang(e);r0=rot});
+ D.addEventListener('pointermove',e=>{if(!on||e.pointerId!==id)return;const d=((ang(e)-a0)%360+540)%360-180;if(!mv&&Math.abs(d)<7)return;if(!mv){mv=true;D.classList.add('drag');try{D.setPointerCapture(id)}catch(_){}}
+   rot=r0+d;a0=ang(e);r0=rot;D.style.setProperty('--r',rot+'deg')});
+ const fi=()=>{if(!on)return;on=false;D.classList.remove('drag');if(mv){const i=((Math.round(rot/72)%5)+5)%5;apunta(i,i!==tab)}};
+ D.addEventListener('pointerup',fi);D.addEventListener('pointercancel',fi);
+ D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||mv){mv=false;return}apunta(+b.dataset.i,true)})})();
+$('#full').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const P=$('.pgs');P.scrollTo({left:+b.dataset.c*P.clientWidth,behavior:'smooth'})});
 $$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('rv-l',L)}catch(e){}render()});
 try{const s=localStorage.getItem('rv-l');if(s&&X[s])L=s}catch(e){}
 render();
