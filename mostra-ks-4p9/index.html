@@ -127,7 +127,7 @@ h1,h2,h3{font:400 1em/1 Gl,Georgia,serif;letter-spacing:-.015em}img,video{displa
 <section class="ci" id="ci"><h2 id="cih"></h2><p class="aj" data-k="aj1"></p><div class="tr" data-v="-34"><div class="fi"></div></div><div class="tr" data-v="28"><div class="fi"></div></div></section>
 <section class="ca" id="ca"><div class="cf" id="cf" aria-hidden="true"></div><h2 id="cah"></h2><div class="cg" id="cg"><div class="ix" id="ix" role="tablist"></div><div class="ps" id="ps"></div></div><p class="nt" data-k="nota"></p></section>
 <section class="ho" id="ho"><h2 id="hoh"></h2><p class="q" id="hoq"></p><div id="dies"></div><p class="n" data-k="hnote"></p></section>
-<section class="lo" id="lo"><img class="f1" src="img/facana.webp" alt="" data-alt="facana" loading="lazy"><img class="f2" src="img/sala.webp" alt="" data-alt="sala" loading="lazy"><div class="tx"><h2>Salvador Espriu, 5</h2><p>Reus</p><div class="bs"><a class="bt" data-m data-k="go"></a></div></div></section>
+<section class="lo" id="lo"><img class="f1" src="img/facana.webp?v=23" alt="" data-alt="facana" loading="lazy"><img class="f2" src="img/sala.webp?v=23" alt="" data-alt="sala" loading="lazy"><div class="tx"><h2>Salvador Espriu, 5</h2><p>Reus</p><div class="bs"><a class="bt" data-m data-k="go"></a></div></div></section>
 </main>
 <footer class="pe" id="pe"><h2><span data-k="fi1"></span><br><span data-k="fi2"></span></h2><div class="dg" id="dg"><svg viewBox="0 0 1340 1342"><use href="#disc"/></svg></div><div><div class="bs"><a class="bt" href="tel:+34877000135" data-k="call"></a><a class="bt l" data-m data-k="go"></a></div><div class="fo2"><a href="tel:+34877000135">877 00 01 35</a><a href="https://www.instagram.com/kashoku_reus/" target="_blank" rel="noopener">@kashoku_reus</a></div></div></footer>
 <div class="dt" id="dt" role="dialog" aria-modal="true" inert><button class="x" aria-label="×"></button><div class="im"><img alt=""></div><div class="tx"><small></small><h3></h3><p></p></div><div class="nv"><button data-n="-1"></button><button data-n="1"></button></div></div>
@@ -274,8 +274,8 @@ function canvia(n){const i=(dtO+n+PL.length)%PL.length;dt.classList.add('ca0');i
 dt.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)canvia(+b.dataset.n);else deixa()});
 {let x=0,y=0;dt.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});dt.addEventListener('touchend',e=>{const q=e.changedTouches[0],dx=q.clientX-x,dy=q.clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))canvia(dx<0?1:-1);else if(dy>80)deixa()})}
 /* ---- la carta: es toca l'índex o es passa el dit de costat; no s'obre ni es tanca res ---- */
-const OP={entrants:'50% 38%',gyozas:'50% 34%',ramen:'50% 60%',noodles:'50% 40%',arrossos:'50% 46%',anec:'50% 40%',tofu:'40% 48%',tartars:'50% 30%'};
-$('#cf').innerHTML=MENU.map(c=>'<img src="img/c-'+c.id+'.webp" alt="" loading="lazy" decoding="async" style="--op:'+OP[c.id]+'">').join('');
+const OP={entrants:'50% 38%',gyozas:'50% 45%',ramen:'50% 62%',noodles:'50% 40%',arrossos:'50% 46%',anec:'50% 40%',tofu:'50% 72%',tartars:'50% 34%'};
+$('#cf').innerHTML=MENU.map(c=>'<img src="img/c-'+c.id+'.webp?v=23" alt="" loading="lazy" decoding="async" style="--op:'+OP[c.id]+'">').join('');
 addEventListener('load',()=>setTimeout(()=>$$('#cf img').forEach(e=>{e.loading='eager';e.decode&&e.decode().catch(()=>{})}),1200));
 function apartat(i,quiet){const im=$$('#cf img'),vell=ap;ap=i;im.forEach((e,k)=>{e.classList.toggle('ab',k===vell&&k!==i);e.classList.toggle('on',k===i)});
  $$('#ix button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));$$('#ps ul').forEach((u,k)=>u.classList.toggle('on',k===i));
