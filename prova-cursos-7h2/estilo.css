@@ -158,11 +158,11 @@ legend{font-weight:750;font-size:20px;line-height:1.3;padding:0;margin-bottom:12
 .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.acc button{font:750 17px/1.2 Overpass,Reserva,sans-serif;min-height:48px;padding:4px 18px 0;border-radius:4px;border:2px solid var(--azul);background:var(--azul);color:#fff;cursor:pointer;touch-action:manipulation;transition:background-color .16s,transform .16s var(--sale)}.acc button:active{transform:scale(.98)}.acc .sec{background:none;color:var(--azul)}
 .barra{position:fixed;inset:auto 0 0;z-index:4;background:var(--tinta);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--lado) calc(10px + env(safe-area-inset-bottom));text-decoration:none;font-size:16px;min-height:56px;line-height:1.25}
 .barra[hidden]{display:none}.barra b{color:var(--amarillo);white-space:nowrap;text-decoration:underline;text-underline-offset:.2em}
-@media(min-width:900px){.herr .caja{padding-block:52px 96px}.herr-r{grid-template-columns:7fr 6fr;gap:56px;align-items:start;margin-top:44px}#resultado{padding:32px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.cursos .ops label{white-space:nowrap;font-size:17.5px;padding-left:42px;padding-right:8px}.barra{display:none!important}#pregs .corta{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.herr .caja{padding-block:52px 96px}.herr-r{grid-template-columns:7fr 6fr;gap:56px;align-items:start;margin-top:44px}#resultado{padding:32px}.cursos .ops label{white-space:nowrap;font-size:17.5px;padding-left:42px;padding-right:8px}#pregs .corta{grid-template-columns:1fr 1fr}}
 
 .pie-web{background:var(--tinta);color:#DCE3E0;font-size:16px}
 .pie-web .caja{display:grid;gap:18px;padding-block:40px calc(40px + env(safe-area-inset-bottom))}
-@media(max-width:899px){.con-barra .pie-web .caja{padding-bottom:104px}}
+.con-barra .pie-web .caja{padding-bottom:104px}html:has(.con-barra){scroll-padding-bottom:84px}
 .pie-web p+p{margin-top:12px}.pie-web p{max-width:46em}.pie-marca{font-weight:800;font-size:22px;color:#fff}.pie-web a{color:#fff}.cred{font-size:15px;line-height:1.7}
 @media(min-width:900px){.pie-web .caja{grid-template-columns:4fr 8fr;gap:40px;padding-block:56px}}
 
@@ -171,3 +171,7 @@ legend{font-weight:750;font-size:20px;line-height:1.3;padding:0;margin-bottom:12
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .i-camion{object-position:0 60%}.i-carretilla{object-position:100% 80%}.pto{font-family:Arial,sans-serif}
+.res .nota:before{content:"i";background:var(--suave)}.res .nota{margin:0;max-width:none}.ej .f{color:var(--azul)!important}
+.barra span{font-weight:650}
+.precios .eur{white-space:normal}
+.barra{padding-inline:max(var(--lado),calc((100vw - 1240px)/2 + 20px))}
