@@ -36,20 +36,22 @@ camion:{nombre:'CAP de camión',luz:'rojo',legal:'La ley exige un carné oficial
   {id:'horas',q:'¿Cuántas horas dura?',corta:1,ops:[['35','35 horas'],['140','140 horas'],['280','280 horas'],['otra','Otra cantidad'],['ns','No me lo han dicho']]},
   {id:'centro',q:'¿El centro está autorizado como empresa CAP?',ops:[['si','Sí, me han dado la autorización'],['no','No'],['ns','No lo sé']]},
   {id:'formato',q:'¿Cómo se da?',ops:[['pres','Todo presencial'],['aula','Una parte por videollamada en directo'],['web','Todo por internet'],['ns','No me lo han dicho']]},
-  {id:'uso',q:'¿Para qué vas a conducir el camión?',ops:[['prof','Para trabajar de conductor'],['mat','Para llevar mi material; conducir no es mi trabajo principal'],['rep','Para repartir o vender lo de mi empresa; conducir no es mi trabajo principal'],['part','Para un uso particular, sin cobrar']]},
+  {id:'uso',q:'¿Para qué vas a conducir el camión?',ops:[['prof','Para trabajar de conductor'],['mat','Para llevar mi material; conducir no es mi trabajo principal'],['rep','Para repartir lo de mi empresa o en venta ambulante; conducir no es mi trabajo principal'],['part','Para un uso particular, sin cobrar']]},
   {id:'tengo',q:'¿Tienes ya alguna de estas cosas?',ops:[['nada','No, ninguna'],['cap','El CAP inicial de mercancías'],['viejo','Un permiso C o C1 de antes del 11 de septiembre de 2009']]}];
   if(r.tipo==='con')p.push({id:'vigor',q:'¿Tienes en vigor un permiso de camión o de autobús?',corta:1,ops:[['si','Sí'],['no','No']]});
   if(r.tipo!=='con')p.push({id:'edad',q:'¿Cuántos años tienes?',ops:[['17','Menos de 18'],['18','De 18 a 20'],['21','21 o más']]});return p},
  mira:function(r){var o=[],H={ace:'140',ord:'280',con:'35'},N={ace:'inicial acelerada',ord:'inicial ordinaria',con:'formación continua'},S={ace:'p6',ord:'p5',con:'p7'},ini=r.tipo==='ace'||r.tipo==='ord';
-  var joven=r.edad==='18'&&r.tipo==='ord';
-  if(r.uso==='part'&&joven)o.push(R('ojo','Para uso particular no hace falta el CAP, pero a tu edad sí para el permiso C','Con menos de 21 años, el permiso C solo se saca teniendo este CAP de 280 horas. Si te basta un camión de hasta 7.500 kg, con el C1 no lo necesitas.',['p2','c4']));
-  if(r.uso==='part'&&!joven)o.push(R('sobra','Para uso particular no hace falta el CAP','El transporte particular está fuera de esta obligación. El permiso de conducir sí lo necesitas.',['p2']));
+  var de280=r.tipo==='ord'||(r.tipo!=='ace'&&r.tipo!=='con'&&r.horas!=='35'&&r.horas!=='140'), // es, o puede ser, el de 280 horas
+   joven=de280&&(r.edad==='17'||r.edad==='18'),pend=de280&&!r.edad;
+  if(r.uso==='part'&&joven)o.push(R('ojo','Para uso particular no hace falta el CAP, pero antes de los 21 sí para sacar el permiso C','De los 18 a los 20 años, el C solo se saca con el CAP de 280 horas'+(r.tipo==='ord'?'.':': confirma que es este.')+' Si te basta un camión de hasta 7.500 kg, para el C1 no lo piden.',['p2','c4']));
+  if(r.uso==='part'&&pend)o.push(R('ojo','Para uso particular, depende de tu edad','Contesta la última pregunta: antes de los 21 el CAP de 280 horas puede hacerte falta para sacar el permiso C.',['p2','c4']));
+  if(r.uso==='part'&&!joven&&!pend)o.push(R('sobra','Para uso particular no hace falta el CAP','El transporte particular está fuera de esta obligación. El permiso de conducir sí lo necesitas.',['p2']));
   if(r.uso==='mat')o.push(R('ojo','Puede que no necesites el CAP','Quedas fuera si solo llevas material, equipos o maquinaria que usas en tu trabajo y conducir ocupa menos del 30 % de tu trabajo del mes.',['p2']));
-  if(r.uso==='rep')o.push(R('ojo','Puede que no necesites el CAP','Quedas fuera si conducir ocupa menos del 30 % de tu trabajo del mes. En el reparto, además, sin pasar de 100 km alrededor de tu centro de trabajo.',['p2']));
+  if(r.uso==='rep')o.push(R('ojo','Puede que no necesites el CAP','Quedas fuera si conducir ocupa menos del 30 % de tu trabajo del mes. Si es reparto, además, sin pasar de 100 km alrededor del centro de tu empresa.',['p2']));
   if(r.uso==='prof')o.push(R('ok','Para trabajar de conductor necesitas el CAP','Es obligatorio, salvo los casos que la ley deja fuera.',['p2']));
   if(r.tengo==='viejo'&&r.tipo!=='con')o.push(R(ini?'sobra':'ojo','No te hace falta el CAP inicial','Con un permiso C o C1 de antes del 11 de septiembre de 2009 estás exento. Si no tienes la tarjeta en vigor, te toca el curso de 35 horas.',['p3'],ini?'¿Dais el curso de formación continua de 35 horas?':null));
-  if(r.tengo==='cap'&&joven)o.push(R('ojo','Mira si tu CAP es de 140 o de 280 horas','Si es el de 280, no tienes que repetirlo. Si es el de 140, este te permitiría sacar el permiso C antes de los 21.',['c4','p3']));
-  if(r.tengo==='cap'&&r.tipo!=='con'&&!joven)o.push(R(ini?'sobra':'ojo','El CAP inicial ya lo tienes','No hay que repetirlo. Lo que se renueva cada 5 años es la formación continua, de 35 horas.',['p3','p7'],ini?'¿Dais el curso de formación continua de 35 horas?':null));
+  if(r.tengo==='cap'&&(joven||pend))o.push(R('ojo','Mira si tu CAP es de 140 o de 280 horas','Si es el de 280, no tienes que repetirlo. Si es el de 140 y tienes menos de 21 años, para sacar el permiso C te hace falta el de 280.',['c4','p3']));
+  if(r.tengo==='cap'&&r.tipo!=='con'&&!joven&&!pend)o.push(R(ini?'sobra':'ojo','El CAP inicial ya lo tienes','No hay que repetirlo. Lo que se renueva cada 5 años es la formación continua, de 35 horas.',['p3','p7'],ini?'¿Dais el curso de formación continua de 35 horas?':null));
   if(r.tipo==='con'&&r.tengo==='nada')o.push(R('no','Antes necesitas el CAP inicial','El curso de 35 horas es solo para quien ya lo tiene o está exento de él.',['p7','p3'],'¿Dais el CAP inicial de 140 horas o de 280?'));
   if(r.tipo==='con'&&(r.tengo==='cap'||r.tengo==='viejo'))o.push(R('ok','Te toca este curso','Es el que se repite cada 5 años. Mejor en los 12 meses antes de que caduque la tarjeta: si lo haces antes, los 5 años cuentan desde el curso.',['p7','p20']));
   if(r.vigor==='si')o.push(R('ok','Tienes el permiso en vigor','Sin él no se puede hacer este curso.',['p7']));
@@ -71,7 +73,7 @@ camion:{nombre:'CAP de camión',luz:'rojo',legal:'La ley exige un carné oficial
    else o.push(R('ask','La videollamada depende del curso','En el CAP inicial tiene un máximo de horas. En el de 35 horas solo cabe en casos excepcionales.',['p23','p25'],'¿Cuántas horas son por videollamada?'))}
   if(r.formato==='ns')o.push(R('ask','Pregunta qué parte es presencial','Las prácticas son siempre en persona.',['p4'],'¿Qué parte es presencial y cuántas horas voy a conducir?'));
   if(r.tipo!=='con'){
-   if(r.edad==='17')o.push(R('ojo','Aún no puedes llevar camiones','El curso puedes hacerlo sin tener todavía el permiso. El permiso C1 empieza a los 18 años. El C, a los 21, o a los 18 con el CAP de 280 horas.',['c4']));
+   if(r.edad==='17')o.push(R('ojo','Aún no puedes llevar camiones','El curso puedes hacerlo sin tener todavía el permiso. El permiso C1 empieza a los 18 años. El C, a los 21, o a los 18 con el CAP de 280 horas.',['c4','p5','p6']));
    if(r.edad==='18'&&r.tipo==='ord')o.push(R('ok','Con este CAP puedes sacar el C desde los 18','Es la ventaja de la modalidad de 280 horas.',['c4']));
    if(r.edad==='18'&&r.tipo==='ace')o.push(R('ojo','Con este CAP no tendrás el permiso C hasta los 21','Con 18 años puedes sacar el C1, para camiones de hasta 7.500 kg. Para el C a tu edad hace falta el CAP de 280 horas.',['c4'],'¿Dais también el CAP inicial ordinario, de 280 horas?'));
    if(r.edad==='18'&&r.tipo==='ns')o.push(R('ojo','A tu edad importa la modalidad','Para el permiso C antes de los 21 hace falta el CAP de 280 horas.',['c4']));
@@ -152,7 +154,7 @@ function elige(c){cur=c;try{history.replaceState(null,'','?curso='+c)}catch(e){}
 f.addEventListener('change',function(e){if(e.target.name==='curso')return elige(e.target.value);resp[e.target.name]=e.target.value;calc()});
 f.addEventListener('submit',function(e){e.preventDefault()});
 S.addEventListener('click',function(e){
- if(e.target.id==='otra'){f.reset();cur=null;resp={};P.innerHTML='';vacio();var i=f.querySelector('input');i.focus({preventScroll:true});document.querySelector('h1').scrollIntoView();return}
+ if(e.target.id==='otra'){f.reset();cur=null;resp={};P.innerHTML='';try{history.replaceState(null,'',location.pathname)}catch(x){}vacio();var i=f.querySelector('input');i.focus({preventScroll:true});document.querySelector('h1').scrollIntoView();return}
  if(e.target.id==='copia'){var b=e.target,t=S._qs.map(function(q){return'- '+q}).join('\n');
   function ya(ok){b.textContent=ok?'Copiadas':'No se han podido copiar';setTimeout(function(){b.textContent='Copiar las preguntas'},2000)}
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){ya(true)},function(){ya(false)});else ya(false)}});
