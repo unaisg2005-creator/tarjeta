@@ -48,6 +48,7 @@ section{display:grid;place-items:center;align-content:center;
 #top{position:relative}
 h1{font-size:min(17.5vw,15vh,150px);font-size:min(17.5vw,15svh,150px);max-width:100%;letter-spacing:-.035em;line-height:1.04}
 h1 .l{display:block;overflow:hidden;overflow:clip;padding:.07em 0;margin:-.07em 0}
+h1 .l:has(.bx){padding:.22em 0;margin:-.23em 0 .02em} /* el requadre vermell no es talla per sota: mateix marge a dalt i a baix */
 h1 .l>span{display:inline-block}
 /* el subratllador: la paraula és blanca sobre blanc (no es veu) fins que el vermell hi passa per sota, d'esquerra a dreta. El mateix a tot arreu. */
 .bx{position:relative;isolation:isolate;display:inline-block;padding:0 var(--m);white-space:nowrap;color:var(--w)} /* lletres blanques: no es veuen fins que passa el subratllador */
@@ -57,7 +58,7 @@ h1 .l>span{display:inline-block}
 html:not(.js) .bx::before{transform:none}
 
 .js h1 .l>span{animation:rise 1s var(--out) both;animation-delay:calc(var(--d0) + var(--i)*1ms)}
-@keyframes rise{from{transform:translateY(112%)}}
+@keyframes rise{from{transform:translateY(140%)}}
 @keyframes draw{from{transform:scaleX(0)}}
 :lang(es) h1{font-size:min(16vw,15vh,150px);font-size:min(16vw,15svh,150px)}
 .cue{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));width:44px;height:44px;margin-left:-22px;display:grid;place-items:center}
@@ -224,9 +225,8 @@ main{transition:opacity .14s linear}
   <h2 data-r data-k="h2c">en parlem?</h2>
   <div class="btns" data-r style="--rd:.08s">
     <a class="btn f" id="wa" href="#parlem" rel="noopener">whatsapp</a>
-    <a class="btn" id="tel" href="#parlem" data-k="tel">trucar</a>
+    <a class="btn" id="ig" href="https://www.instagram.com/numma.ia/" target="_blank" rel="noopener">instagram</a>
   </div>
-  <p class="num" id="num" data-r style="--rd:.14s"></p>
   <p class="loc ia" data-r style="--rd:.22s" data-k="ia">intel·ligència artificial a mida del teu negoci.<span>ho decidim amb tu.</span></p>
 </section>
 </main>
@@ -246,14 +246,14 @@ const T = {
       c2t:'contingut per a <span class="bx">xarxes.</span>',c2p:'reels, fotos i anuncis.',
       c3t:'un <span class="bx">vídeo.</span>',c3p:'per a un llançament, un esdeveniment o una promoció.',
       frase:'res inventat. tot surt del que ja és teu: el local, el producte, la gent.',
-      h2c:'en parlem?',ia:'intel·ligència artificial a mida del teu negoci.<span>ho decidim amb tu.</span>',tel:'trucar',msg:'Hola, tinc la vostra targeta.'},
+      h2c:'en parlem?',ia:'intel·ligència artificial a mida del teu negoci.<span>ho decidim amb tu.</span>',msg:'Hola, tinc la vostra targeta.'},
   es:{title:'no es una tarjeta.',h1:'a tu negocio le falta esto.',h1a:'a tu',h1b:'negocio',h1c:'le falta',h1d:'esto.',cue:'continúa',
       h2:'cada cosa, por separado.',
       c1t:'una <span class="bx">web.</span>',c1p:'a medida de tu negocio. con tus fotos, tus colores y tu manera de hablar.',
       c2t:'contenido para <span class="bx">redes.</span>',c2p:'reels, fotos y anuncios.',
       c3t:'un <span class="bx">vídeo.</span>',c3p:'para un lanzamiento, un evento o una promoción.',
       frase:'nada inventado. todo sale de lo que ya es tuyo: el local, el producto, la gente.',
-      h2c:'¿hablamos?',ia:'inteligencia artificial a medida de tu negocio.<span>lo decidimos contigo.</span>',tel:'llamar',msg:'Hola, tengo vuestra tarjeta.'}
+      h2c:'¿hablamos?',ia:'inteligencia artificial a medida de tu negocio.<span>lo decidimos contigo.</span>',msg:'Hola, tengo vuestra tarjeta.'}
 };
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -277,8 +277,6 @@ function paint(l){
   $('#h1').setAttribute('aria-label', t.h1);
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   $('#wa').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(t.msg);
-  $('#tel').href = 'tel:+' + digits;
-  $('#num').textContent = TELEFON;
   // la frase, paraula a paraula
   const f = $('#frase'); f.setAttribute('aria-label', t.frase);
   const ws = t.frase.split(' '), nk = ws.length - 5; /* el local, el producte, la gent. */
@@ -331,6 +329,9 @@ function fitBoxes(){
     if (!(mt.actualBoundingBoxAscent > 0)) return;
     const pr = document.createElement('i'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     el.appendChild(pr); const base = pr.getBoundingClientRect().top - el.getBoundingClientRect().top; pr.remove();
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    el.style.paddingLeft = (m + mt.actualBoundingBoxLeft).toFixed(1) + 'px';
+    el.style.paddingRight = (m - (mt.width - mt.actualBoundingBoxRight) - ls).toFixed(1) + 'px';
     const h = el.getBoundingClientRect().height;
     el.style.setProperty('--bt', (base - mt.actualBoundingBoxAscent - m).toFixed(1) + 'px');
     el.style.setProperty('--bb', (h - base - mt.actualBoundingBoxDescent - m).toFixed(1) + 'px');
